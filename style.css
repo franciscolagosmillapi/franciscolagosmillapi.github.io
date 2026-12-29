@@ -30,3 +30,7 @@
 .site-header nav > a:last-child{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23222222' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.75' y='2.75' width='18.5' height='18.5' rx='5.2'/%3E%3Ccircle cx='12' cy='12' r='4.1'/%3E%3Ccircle cx='17.6' cy='6.4' r='1.1' stroke='none' fill='%23222222'/%3E%3C/svg%3E") center/25px 25px no-repeat}
 .site-header nav > a:last-child::before,.site-header nav > a:last-child::after{content:none;display:none}
 @media(max-width:980px){.site-header #nav .nav-dropdown{display:block}.site-header #nav:not(.open) .nav-dropdown{display:none}.site-header #nav .dropdown-menu{display:none!important}}
+
+
+/* Portafolio: enlace directo sin submenu en escritorio */
+@media(min-width:981px){.site-header #nav .dropdown-menu{display:none!important}}

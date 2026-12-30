@@ -49,3 +49,14 @@
 .gallery .photo{aspect-ratio:3 / 2;background:transparent}
 .gallery .photo:nth-child(4n+3),.gallery .photo:nth-child(4n+4){aspect-ratio:2 / 3}
 .gallery .photo img{object-fit:cover;object-position:center}
+
+
+/* Transiciones suaves y acceso al inicio de la página */
+.reveal-pending{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.reveal-pending.reveal-in,.reveal-pending:focus-visible{opacity:1;transform:none}
+.lightbox img{touch-action:pan-y pinch-zoom}
+.back-to-top{position:fixed;bottom:24px;right:24px;width:43px;height:43px;place-items:center;border:1px solid #ddd;border-radius:50%;background:#fffffff0;color:#333;font-size:24px;line-height:1;cursor:pointer;z-index:9;box-shadow:0 2px 12px #0001;transition:background .2s ease}
+.back-to-top:not([hidden]){display:grid}
+.back-to-top:hover{background:#eaeaea}
+@media(max-width:700px){.back-to-top{bottom:16px;right:16px;width:40px;height:40px;font-size:22px}}
+@media(prefers-reduced-motion:reduce){.reveal-pending{opacity:1;transform:none;transition:none}}

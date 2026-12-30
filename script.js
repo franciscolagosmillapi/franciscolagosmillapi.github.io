@@ -18,3 +18,25 @@ const photos=[...document.querySelectorAll('.photo')],dialog=document.querySelec
   };
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',updateFooter,{once:true}); else updateFooter();
 })();
+
+
+// Disuasion de descargas casuales en la galeria y el visor.
+(()=>{
+  const selector='.gallery .photo, .lightbox img';
+  const isPhoto=e=>e.target instanceof Element && e.target.closest(selector);
+  const block=e=>{if(isPhoto(e))e.preventDefault()};
+  document.addEventListener('contextmenu',block,true);
+  document.addEventListener('dragstart',block,true);
+  document.addEventListener('auxclick',e=>{if(e.button===1)block(e)},true);
+  const prepare=()=>document.querySelectorAll('.gallery .photo img, .lightbox img').forEach(img=>{
+    img.draggable=false;
+    img.style.setProperty('-webkit-touch-callout','none');
+    img.style.setProperty('-webkit-user-drag','none');
+    img.style.userSelect='none';
+    img.style.webkitUserSelect='none';
+  });
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',prepare,{once:true});else prepare();
+  document.addEventListener('keydown',e=>{
+    if(document.querySelector('.lightbox[open]')&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s')e.preventDefault();
+  },true);
+})();

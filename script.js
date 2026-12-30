@@ -40,3 +40,10 @@ const photos=[...document.querySelectorAll('.photo')],dialog=document.querySelec
     if(document.querySelector('.lightbox[open]')&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s')e.preventDefault();
   },true);
 })();
+
+
+// El menu Contacto dirige al formulario de la web.
+(()=>{
+  const update=()=>document.querySelectorAll('.site-header nav a[href^="mailto:"]').forEach(link=>{if(link.textContent.trim().toLowerCase()==='contacto')link.setAttribute('href','contacto.html')});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update,{once:true});else update();
+})();

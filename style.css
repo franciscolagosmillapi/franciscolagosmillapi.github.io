@@ -34,3 +34,7 @@
 
 /* Portafolio: enlace directo sin submenu en escritorio */
 @media(min-width:981px){.site-header #nav .dropdown-menu{display:none!important}}
+
+
+/* Mayor margen lateral de la portada en escritorio */
+@media(min-width:701px){.cover-grid{padding-inline:9.5%}}
